@@ -1,17 +1,113 @@
-# Site settings
-title: jcook3701
-email: your-email@domain.com
-description: > # this means to ignore newlines until "baseurl:"
-  Write an awesome description for your new site here. You can edit this
-  line in _config.yml. It will appear in your document head meta (for
-  Google search results) and in your feed.xml site description.
-baseurl: "" # the subpath of your site, e.g. /blog/
-url: "http://locahost:4000" # the base hostname & protocol for your site
-twitter_username: jekyllrb
-linkedin_usercode: jared-cook-b3585a114
-github_username: jcook3701
-buymecoffee_username: jcook3701
-google_analytics: G-C7PWLWSHB9
+# jcook3701.github.io — generated Jekyll configuration
+---
 
-# Build settings
+# -----------------------------------------------------------------------------
+# Common site metadata and GitHub Pages routing
+# -----------------------------------------------------------------------------
+title: "Jared W. Cook"
+description: "Personal software engineering portfolio."
+author:
+  name: "Jared W. Cook"
+version: "0.1.0"
+license: "See LICENSE.txt and THIRD_PARTY_NOTICES.md"
+copyright: "Copyright (c) 2025-2026, Jared W. Cook"
+timezone: "America/Los_Angeles"
+site_type: "portfolio"
+url: "https://jcook3701.github.io"
+baseurl: ""
+
+repository: "jcook3701/jcook3701.github.io"
+repo_url: "https://github.com/jcook3701/jcook3701.github.io"
+repo_blob: "https://github.com/jcook3701/jcook3701.github.io/blob/main"
+github_io_url: "https://jcook3701.github.io"
+github_username: "jcook3701"
+linkedin_usercode: "jared-cook-b3585a114"
+buymeacoffee_username: "jcook3701"
+
+# -----------------------------------------------------------------------------
+# Theme selection
+# -----------------------------------------------------------------------------
+theme_family: "minimal_mistakes"
+theme_supported: true
+site_type_supported: true
+selection_supported: true
+remote_theme: "mmistakes/minimal-mistakes@4.28.1"
+
+# -----------------------------------------------------------------------------
+# Collections
+# -----------------------------------------------------------------------------
+collections:
+  projects:
+    output: true
+    permalink: "/projects/:path/"
+
+# -----------------------------------------------------------------------------
+# Jekyll plugins
+# -----------------------------------------------------------------------------
+plugins:
+  - jekyll-redirect-from
+  - jekyll-seo-tag
+  - jekyll-github-metadata
+  - jekyll-include-cache
+  - jekyll-sitemap
+  - jekyll-remote-theme
+
+# -----------------------------------------------------------------------------
+# Theme-specific configuration
+# -----------------------------------------------------------------------------
+# Minimal Mistakes
+minimal_mistakes_skin: default
+locale: en-US
+search: true
+breadcrumbs: true
+atom_feed:
+  hide: true
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: single
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: single
+
+# -----------------------------------------------------------------------------
+# Shared Jekyll options
+# -----------------------------------------------------------------------------
 markdown: kramdown
+kramdown:
+  auto_ids: true
+include:
+  - .well-known
+exclude:
+  - compose.yml
+  - docker
+  - scripts
+  - node_modules
+  - package.json
+  - package-lock.json
+  - .DS_Store
+  - Makefile
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - THIRD_PARTY_NOTICES.md
+  - docs
+  - LICENSE.txt
+  - LICENSE.md
+  - README.txt
+  - cla
+  - cspell.json
+  - .pre-commit-config.yaml
+  - .cookiecutter-site.json
+  - _site_resources
+  - _theme_resources
+  - vendor
+
+# Additional site metadata. Jekyll SEO Tag principally uses top-level fields.
+seo:
+  title: "jcook3701.github.io"
+  description: "Personal software engineering portfolio."

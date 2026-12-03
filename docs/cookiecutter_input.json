@@ -1,0 +1,49 @@
+{
+    "__year_range": "2025-2026",
+    "_checkout": "de7b620b9cc9b21ccaf5de328c357a18b515eea0",
+    "_copy_without_render": [
+        "_includes/*"
+    ],
+    "_default_branch": "main",
+    "_extensions": [
+        "jinja2.ext.do",
+        "jinja2.ext.loopcontrols",
+        "jinja2_time.TimeExtension",
+        "cookiecutter_template_source.TemplateSourceExtension"
+    ],
+    "_is_sub_template": true,
+    "_jinja2_env_vars": {
+        "lstrip_blocks": true,
+        "trim_blocks": true
+    },
+    "_output_dir": "/home/chat-gpt/workbench/reviews/personal-portfolio-modernization/reconciled",
+    "_template": "https://github.com/cookscodeinc/github-docs-cookiecutter.git",
+    "author": "Jared W. Cook",
+    "buymeacoffee_username": "jcook3701",
+    "company": null,
+    "contribution_model": "CLA",
+    "copyright": "Copyright (c) 2025-2026, Jared W. Cook",
+    "current_year": "2026",
+    "custom_domain": "",
+    "description": "Personal software engineering portfolio.",
+    "email": "jcook3701+github@gmail.com",
+    "formspree_form_path": "",
+    "ga_tracking": "",
+    "github_io": "https://jcook3701.github.io/jcook3701.github.io",
+    "github_org": null,
+    "github_username": "jcook3701",
+    "license": "AGPL-3.0-or-later",
+    "linkedin_usercode": "jared-cook-b3585a114",
+    "pages_site_type": "user_or_organization",
+    "project_name": "jcook3701.github.io",
+    "project_slug": "jcook3701.github.io",
+    "publication_year": "2025",
+    "repo_url": "https://github.com/jcook3701/jcook3701.github.io",
+    "site_type": "portfolio",
+    "template_type": "ansible",
+    "theme": "mmistakes/minimal-mistakes",
+    "timezone": "America/Los_Angeles",
+    "twitter_username": "",
+    "version": "0.1.0",
+    "website_quality_checks": "disabled"
+}
