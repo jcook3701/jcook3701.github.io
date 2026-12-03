@@ -12,6 +12,8 @@ class Page(HTMLParser):
         super().__init__()
         self.links: list[str] = []
         self.images: list[dict[str, str | None]] = []
+        self.resources: list[str] = []
+        self.icons: list[str] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         attributes = dict(attrs)
@@ -19,6 +21,14 @@ class Page(HTMLParser):
             self.links.append(attributes["href"] or "")
         elif tag == "img":
             self.images.append(attributes)
+        elif tag == "link" and attributes.get("href"):
+            rel = (attributes.get("rel") or "").split()
+            if any(kind in rel for kind in ("stylesheet", "preload", "icon")):
+                self.resources.append(attributes["href"] or "")
+            if "icon" in rel:
+                self.icons.append(attributes["href"] or "")
+        elif tag == "script" and attributes.get("src"):
+            self.resources.append(attributes["src"] or "")
 
 
 def verify() -> None:
@@ -29,6 +39,11 @@ def verify() -> None:
     for path in pages:
         page = Page()
         page.feed(path.read_text(encoding="utf-8"))
+        assert page.icons == ["/favicon.ico"], (path, page.icons)
+        for resource in page.resources:
+            parsed = urlsplit(resource)
+            if not parsed.scheme and not parsed.netloc and parsed.path.startswith("/"):
+                assert (root / unquote(parsed.path.lstrip("/"))).is_file(), (path, resource)
         for image in page.images:
             assert image.get("alt") is not None, (path, image)
             source = image.get("src") or ""
