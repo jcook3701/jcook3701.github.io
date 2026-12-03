@@ -1,0 +1,26 @@
+---
+name: Portfolio quality
+on:
+  push:
+    branches: ["feat-*", "develop", "main", "master"]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  portfolio-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+      - name: Build portfolio
+        run: make build
+      - name: Verify generated portfolio
+        run: python3 scripts/verify_site.py
